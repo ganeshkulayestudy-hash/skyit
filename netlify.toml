@@ -1,6 +1,6 @@
 [build]
 command = "npm run build"
-publish = ".next/standalone"
+publish = ".next"
 
 [build.environment]
 NODE_VERSION = "22.23.5"
@@ -10,16 +10,3 @@ NODE_ENV = "production"
 from = "/*"
 to = "/index.html"
 status = 200
-
-[[headers]]
-for = "/*"
-[headers.values]
-X-Content-Type-Options = "nosniff"
-X-Frame-Options = "DENY"
-Referrer-Policy = "strict-origin-when-cross-origin"
-Strict-Transport-Security = "max-age=31536000; includeSubDomains; preload"
-
-[[headers]]
-for = "/_next/*"
-[headers.values]
-Cache-Control = "public, max-age=31536000, immutable"
